@@ -1,0 +1,343 @@
+<!DOCTYPE html>
+<html lang="it"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Dal fascismo alla fine della Seconda guerra mondiale – Storia e scienza</title>
+<style>
+:root{--bg:#14181c;--panel:#1d2329;--ink:#ece8dd;--mut:#a3adb5;--line:#56636e;--paper:#e9e4d8;--acc:#d2a24c;
+--e0:#c4533f;--e1:#7f95a8;--e2:#b8903f;--e3:#7fa66b;--sci:#58c4b8}
+*{box-sizing:border-box}
+html,body{height:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 system-ui,sans-serif;display:flex;flex-direction:column;min-height:100vh}
+button,a{touch-action:manipulation}
+header{padding:24px 24px 14px;max-width:960px}
+h1{font:700 clamp(24px,4vw,40px)/1.15 Georgia,serif;margin:0 0 8px}
+header p{color:var(--mut);margin:0}
+#bar{display:flex;gap:12px;align-items:center;flex-wrap:wrap;padding:10px 24px;border-top:1px solid #2a323a;border-bottom:1px solid #2a323a;background:#10141800;user-select:none}
+#cnt{color:var(--mut);font-size:15px;min-width:130px}
+#prog{flex:1;min-width:120px;max-width:340px;height:10px;background:#2c353d;border-radius:5px;overflow:hidden}
+#prog i{display:block;height:100%;width:0;background:var(--acc);transition:width .3s}
+.nav{background:var(--panel);color:var(--ink);border:1px solid var(--line);border-radius:8px;width:52px;height:46px;font-size:24px;line-height:1;cursor:pointer}
+.nav:hover{border-color:var(--acc)}
+button:focus-visible,a:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+#quizBtn{display:inline-flex;align-items:center;justify-content:center;min-height:46px;background:var(--acc);color:#1a1409;border:0;border-radius:8px;padding:10px 20px;font:700 16px system-ui;cursor:pointer;transition:filter .15s}
+#quizBtn:hover{filter:brightness(1.08)}
+#legend{display:flex;gap:14px;flex-wrap:wrap;margin-left:auto;font-size:14px;color:var(--mut);align-items:center}
+#legend span:before{content:"";display:inline-block;width:10px;height:10px;border-radius:50%;background:var(--c);margin-right:6px}
+#legend .leg-sci{color:var(--sci);font-weight:600}
+#legend .leg-sci:before{content:"⚛";width:auto;height:auto;background:none;font-size:16px;line-height:1;vertical-align:middle;margin-right:5px}
+
+#wrap{position:relative;flex:1;display:flex;min-height:0}
+#tl{flex:1;display:flex;align-items:flex-start;overflow-x:auto;overflow-y:auto;scroll-snap-type:x proximity;padding:34px 40px 60px;scrollbar-color:var(--line) transparent;touch-action:pan-x pan-y;-webkit-overflow-scrolling:touch;overscroll-behavior-x:contain;cursor:grab}
+#tl.dragging{cursor:grabbing;user-select:none;scroll-snap-type:none}
+.ev{flex:0 0 340px;position:relative;scroll-snap-align:center;padding:0 18px 0 0;--c:var(--e0)}
+.ev[data-era="1"]{--c:var(--e1)}.ev[data-era="2"]{--c:var(--e2)}.ev[data-era="3"]{--c:var(--e3)}
+/* linea orizzontale + punto */
+.ev:before{content:"";position:absolute;left:0;right:0;top:49px;height:3px;background:var(--line);opacity:.55}
+.ev:after{content:"";position:absolute;left:0;top:42px;width:17px;height:17px;border-radius:50%;background:var(--bg);border:3px solid var(--c);z-index:1}
+.ev.seen:after{background:var(--c)}
+.ev.sci{--card:var(--sci)}
+.ev.sci:after{content:"⚛";top:38px;width:24px;height:24px;border:2px solid var(--sci);color:var(--sci);font:700 15px/20px system-ui,sans-serif;text-align:center}
+.ev.sci.seen:after{background:var(--sci);color:var(--bg)}
+
+.era{height:28px;font:700 17px Georgia,serif;color:var(--c);white-space:nowrap;user-select:none}
+.era small{font:14px system-ui;color:var(--mut);margin-left:8px}
+.date{margin-top:42px;min-height:48px;font:700 19px Georgia,serif;background:var(--panel);color:var(--ink);border:1px solid var(--line);border-left:5px solid var(--card,var(--c));border-radius:8px;padding:10px 16px;cursor:pointer;text-align:left;position:relative;z-index:1;width:100%;display:flex;justify-content:space-between;align-items:center;user-select:none}
+.date:hover{border-color:var(--card,var(--c))}
+.date .dlbl{display:inline-flex;align-items:center;gap:8px}
+.date .atom{color:var(--sci);font-size:20px;line-height:1}
+.date:after{content:"＋";color:var(--mut);font-weight:400;margin-left:10px}
+.ev.open .date:after{content:"－"}
+
+figure{margin:0 0 14px;background:var(--paper);padding:10px 10px 8px;box-shadow:0 6px 16px #000a;transform:rotate(-.6deg)}
+.ev:nth-child(even) figure{transform:rotate(.7deg)}
+.ph{width:100%;aspect-ratio:4/3;background:#2a2118;overflow:hidden;display:flex;align-items:center;justify-content:center;position:relative}
+.ph img{width:100%;height:100%;object-fit:cover;display:block;filter:grayscale(.15) contrast(1.05)}
+.ph .fb{font-size:72px;filter:grayscale(1) sepia(.5);opacity:.8}
+figcaption{color:#2b2a26;font:italic 13px/1.35 Georgia,serif;padding-top:7px}
+figcaption a{color:#6b3a2e}
+.info{display:none;margin-top:16px;background:var(--panel);border-left:4px solid var(--card,var(--c));padding:14px 16px;border-radius:0 8px 8px 0}
+.ev.open .info{display:block;animation:fadeIn .2s ease-out}
+@keyframes fadeIn{from{opacity:0;transform:translateY(-4px)}to{opacity:1;transform:none}}
+.sci-tag{display:inline-block;margin:0 0 8px;padding:2px 8px;border-radius:999px;background:#58c4b822;border:1px solid #58c4b866;color:var(--sci);font:600 12px/1.4 system-ui,sans-serif;letter-spacing:.02em}
+.info h3{margin:0 0 6px;font:700 19px Georgia,serif}
+.info p{margin:0;max-width:60ch}
+.tts{display:inline-flex;align-items:center;gap:8px;margin-top:12px;min-height:44px;padding:8px 14px;border-radius:8px;border:1px solid var(--line);background:#28313a;color:var(--ink);font:600 15px system-ui,sans-serif;cursor:pointer;user-select:none}
+.tts:hover{border-color:var(--acc)}
+.tts.playing{background:var(--acc);color:#1a1409;border-color:var(--acc)}
+.tts:disabled{opacity:.5;cursor:not-allowed}
+.edit{margin-top:8px;margin-left:8px;min-height:40px;font-size:13px;background:#2c353d;color:var(--ink);border:1px solid var(--line);border-radius:6px;padding:6px 10px;cursor:pointer}
+
+#quiz{display:none;position:fixed;inset:0;background:#0a0d10ee;z-index:10;overflow:auto;padding:24px 16px}
+#qbox{max-width:660px;margin:0 auto;background:var(--panel);border-radius:12px;padding:26px}
+#qbox h2{font:700 24px Georgia,serif;margin:0 0 6px}
+.qhead{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:8px}
+.qhead .tts{margin-top:0}
+.opt{display:block;width:100%;min-height:48px;text-align:left;margin:10px 0;padding:13px 16px;background:#2b343c;color:var(--ink);border:2px solid transparent;border-radius:8px;font:17px system-ui;cursor:pointer}
+.opt:hover:not(:disabled){border-color:var(--line)}
+.opt.ok{background:#2e6b4a;border-color:#7fd1a1}.opt.no{background:#7a2f2a;border-color:#e08a80}
+.btn{min-height:46px;background:var(--acc);color:#1a1409;border:0;border-radius:8px;padding:10px 20px;font:700 16px system-ui;cursor:pointer;margin:8px 8px 0 0}
+.btn.alt{background:#44525d;color:var(--ink)}
+@media(max-width:600px){.ev{flex-basis:86vw}#tl{padding:24px 16px 50px}#legend{margin-left:0}}
+</style></head><body>
+<header><h1>Dall’ascesa di Mussolini alla fine della Seconda guerra mondiale</h1>
+<p>Scorri la linea del tempo con il tocco, la penna della LIM, la rotella o le frecce; tocca una data per vedere la fotografia storica, leggere il testo o ascoltarlo con il tasto <b>🔊 Ascolta</b>. Le scoperte scientifiche sono indicate dal simbolo <b>⚛</b>.</p></header>
+<div id="bar">
+<button class="nav" id="prev" aria-label="Indietro">‹</button>
+<button class="nav" id="next" aria-label="Avanti">›</button>
+<span id="cnt" aria-live="polite">0 / 47 date viste</span><div id="prog"><i></i></div>
+<button id="quizBtn">Vai al quiz</button>
+<div id="legend"></div>
+</div>
+<div id="wrap"><main id="tl" tabindex="0" aria-label="Linea del tempo orizzontale"></main></div>
+<div id="quiz"><div id="qbox"></div></div>
+
+<script>
+/* ===== DATI =====
+   [data, titolo, descrizione, emoji di riserva, 1 se scoperta scientifica] */
+const E=[
+["1918","Teorema di Noether","Emmy Noether formula le condizioni di validità delle leggi di conservazione.","⚛️",1],
+["23 marzo 1919","Nascita dei Fasci di Combattimento","Mussolini fonda a Milano, in piazza San Sepolcro, un movimento nazionalista e anticomunista che raccoglie reduci di guerra, futuristi e delusi dalla politica liberale.","🏛️"],
+["1919","Prova della relatività generale","Eddington fotografa un’eclisse totale di Sole e conferma la teoria di Einstein. Nello stesso anno Rutherford realizza la prima trasmutazione artificiale di un elemento.","⚛️",1],
+["1919-1920","Biennio rosso e squadrismo","Scioperi e occupazioni di fabbriche; in reazione le squadre fasciste attaccano sindacati, cooperative e amministrazioni socialiste, guadagnando l’appoggio di proprietari terrieri e industriali.","✊"],
+["9 novembre 1921","Nasce il Partito Nazionale Fascista","I Fasci diventano un partito con struttura paramilitare e l’obiettivo di conquistare il potere.","🏴"],
+["28 ottobre 1922","Marcia su Roma","Circa 14.000 camicie nere convergono sulla capitale. Il governo Facta chiede lo stato d’assedio ma il re Vittorio Emanuele III rifiuta di firmarlo.","🚶"],
+["30-31 ottobre 1922","Incarico e formazione del governo","Il re affida a Mussolini l’incarico; il governo nasce il 31 ottobre come coalizione con liberali, popolari e nazionalisti.","👑"],
+["16 novembre 1922","Voto di fiducia","Con il «discorso del bivacco» Mussolini ottiene ampia fiducia alla Camera.","🗳️"],
+["1923","Legge Acerbo","Due terzi dei seggi alla lista che ottiene la maggioranza relativa: strumento per controllare il Parlamento.","📜"],
+["6 aprile 1924","Elezioni","Le liste fasciste vincono con intimidazioni e violenze; Matteotti denuncia i brogli.","🗳️"],
+["10 giugno 1924","Delitto Matteotti","Matteotti è rapito e ucciso da squadristi; crisi politica e secessione dell’Aventino.","🕯️"],
+["3 gennaio 1925","Discorso alla Camera","Mussolini si assume la responsabilità politica del delitto: inizio formale della dittatura.","🎤"],
+["24 dicembre 1925","Legge sul Capo del Governo","Mussolini diventa «Capo del governo», con poteri superiori a ministri e Parlamento.","⚖️"],
+["1926","Leggi fascistissime","Sciolti i partiti, soppressa la libertà di stampa, istituiti confino e Tribunale speciale.","🚫"],
+["1928-1929","Penicillina","Alexander Fleming scopre il primo antibiotico, prodotto da un fungo (le fonti indicano 1928 o 1929).","⚛️",1],
+["11 febbraio 1929","Patti Lateranensi","Accordo con la Santa Sede che chiude la questione romana e accresce il prestigio di Mussolini.","⛪"],
+["1932","Il neutrone","James Chadwick scopre la particella neutra, fondamentale per nuovi elementi e futuri reattori. Cockcroft e Walton ottengono una reazione nucleare con protoni.","⚛️",1],
+["1934","Esperimenti di Fermi","Enrico Fermi bombarda sistematicamente gli elementi con neutroni, partendo dalla scoperta dei Joliot-Curie sugli elementi radioattivi artificiali.","⚛️",1],
+["1935-1936","Guerra d’Etiopia","L’Italia invade l’Etiopia; nel maggio 1936 viene proclamato l’Impero.","🌍"],
+["1936-1939","Asse Roma-Berlino e Patto d’Acciaio","Alleanza sempre più stretta con la Germania nazista, formalizzata nel maggio 1939.","🤝"],
+["1938","Fissione dell’atomo","Scoperta della fissione nucleare, base dell’energia atomica e delle armi nucleari.","⚛️",1],
+["Aprile 1939","Occupazione dell’Albania","L’Italia invade e annette l’Albania.","⚓"],
+["1° settembre 1939","Inizio della guerra","La Germania invade la Polonia; Francia e Regno Unito dichiarano guerra. L’Italia resta inizialmente neutrale.","💥"],
+["10 giugno 1940","L’Italia entra in guerra","Guerra a Francia e Regno Unito, nella convinzione di una rapida vittoria tedesca.","📻"],
+["1940","Magnetron","Ceduto dal Regno Unito agli USA e sviluppato per il radar; dopo la guerra diventa il cuore del forno a microonde.","⚛️",1],
+["1940-1941","Guerre parallele e fallimenti","Attacco alla Grecia e sconfitte in Nord Africa e Balcani rendono l’Italia dipendente dalla Germania.","🏜️"],
+["1940-1945","Penicillina come farmaco","Florey e Chain la sviluppano come medicinale; produzione su larga scala negli USA dal 1941; Nobel nel 1945.","⚛️",1],
+["22 giugno 1941","Operazione Barbarossa","Germania, Italia e Romania attaccano l’URSS; l’Italia invia un corpo di spedizione.","❄️"],
+["7 dicembre 1941","Pearl Harbor","L’attacco giapponese porta in guerra gli USA: il conflitto diventa mondiale.","✈️"],
+["1942","Prima reazione a catena controllata","Fermi e Szilard realizzano a Chicago il primo reattore nucleare.","⚛️",1],
+["1942","Radioastronomia","Grote Reber individua una radiogalassia.","⚛️",1],
+["1942-1943","Svolta militare","Stalingrado, El Alamein e la resa in Tunisia segnano il declino dell’Asse.","📉"],
+["10 luglio 1943","Sbarco in Sicilia","Gli Alleati sbarcano in Sicilia; il regime crolla rapidamente.","🚢"],
+["25 luglio 1943","Caduta di Mussolini","Il Gran Consiglio vota la sfiducia; il re lo destituisce e lo fa arrestare. Nasce il governo Badoglio.","🔓"],
+["8 settembre 1943","Armistizio","L’Italia firma l’armistizio; i tedeschi occupano Nord e Centro, il re e Badoglio fuggono a Brindisi.","📝"],
+["12 settembre 1943","Liberazione di Mussolini","I tedeschi lo liberano sul Gran Sasso e lo mettono a capo della Repubblica Sociale Italiana.","🏔️"],
+["13 ottobre 1943","L’Italia dichiara guerra alla Germania","Il Regno d’Italia passa formalmente con gli Alleati.","🔄"],
+["1943-1944","DNA ed ereditarietà","Oswald Avery dimostra che l’informazione ereditaria è contenuta nel DNA (data variabile tra le fonti).","⚛️",1],
+["1944","Rene artificiale","Willem Kolff lo inventa, aprendo la strada alla dialisi.","⚛️",1],
+["6 giugno 1944","Sbarco in Normandia","Apertura del fronte occidentale, che accelera la sconfitta tedesca.","🏖️"],
+["25 aprile 1945","Insurrezione generale","Il CLN ordina l’insurrezione; Mussolini è catturato durante la fuga.","🎖️"],
+["28 aprile 1945","Morte di Mussolini","Fucilato dai partigiani a Giulino di Mezzegra.","⏳"],
+["8 maggio 1945","Resa tedesca","Resa senza condizioni della Germania: fine della guerra in Europa.","🕊️"],
+["16 luglio 1945","Prima bomba atomica","Esplosione ad Alamogordo, New Mexico.","⚛️",1],
+["2 settembre 1945","Resa del Giappone","Dopo Hiroshima e Nagasaki il Giappone firma la capitolazione: fine ufficiale della Seconda guerra mondiale.","🌅"],
+["1945","Streptomicina","Primo impiego come antibiotico.","⚛️",1],
+["1945","Orbita geostazionaria","Arthur C. Clarke ne identifica la possibilità per i satelliti di telecomunicazione.","⚛️",1]];
+
+/* ===== PERIODI (indice del primo evento, nome, anni) ===== */
+const ERAS=[[0,"Ascesa al potere","1918–1925"],[12,"Il regime","1925–1939"],[22,"La guerra dell’Asse","1939–1943"],[33,"Caduta e Resistenza","1943–1945"]];
+const eraOf=i=>{let k=0;ERAS.forEach((e,n)=>{if(i>=e[0])k=n});return k};
+
+/* ===== FOTO STORICHE ===== */
+const FOTO={
+0:{src:"commons:Portrait of Emmy Noether.jpg",credit:"Ritratto di Emmy Noether · Wikimedia Commons, pubblico dominio"},
+1:{src:"commons:Piazza san sepolcro 1919.jpg",credit:"Piazza San Sepolcro a Milano (1919) · Wikimedia Commons, pubblico dominio"},
+2:{src:"commons:1919 eclipse positive.jpg",credit:"Eclisse totale di Sole del 29 maggio 1919 (spedizione Eddington) · Pubblico dominio"},
+3:{src:"commons:Parodi Occupazione FIAT.JPG",credit:"Occupazione operaia della FIAT a Torino (settembre 1920) · Pubblico dominio"},
+4:{src:"commons:ITA PNF ChargesDue Mussolini blue mt B002.jpg",credit:"Emblema del Partito Nazionale Fascista e Mussolini (1921) · Pubblico dominio"},
+5:{src:"commons:March on Rome 1922 - Alle porte di Roma.png",credit:"Camicie nere alle porte di Roma (ottobre 1922) · Pubblico dominio"},
+6:{src:"commons:Primo governo Mussolini.png",credit:"Il primo governo Mussolini (novembre 1922) · Wikimedia Commons, pubblico dominio"},
+7:{src:"commons:Vittorio Emanuele III esce da Palazzo Montecitorio.jpg",credit:"Palazzo Montecitorio, sede della Camera dei deputati · Pubblico dominio"},
+8:{src:"commons:Giacomo Acerbo.jpg",credit:"Giacomo Acerbo, promotore della legge elettorale del 1923 · Pubblico dominio"},
+9:{src:"commons:Elezioni 1924 - Facsimile di scheda elettorale.jpg",credit:"Facsimile della scheda elettorale del 6 aprile 1924 · Pubblico dominio"},
+10:{src:"commons:Delitto Matteotti - Trasporto della salma.jpg",credit:"Trasporto della salma di Giacomo Matteotti (1924) · Pubblico dominio"},
+11:{src:"commons:Fascisti al Parlamento.jpg",credit:"Mussolini e i deputati fascisti alla Camera (1925) · Pubblico dominio"},
+12:{src:"commons:Benito Mussolini alla Camera dei Deputati (10).png",credit:"Benito Mussolini alla Camera dei deputati (1925) · Pubblico dominio"},
+13:{src:"commons:Bruno Misefari Confino.jpg",credit:"Antifascista al confino politico sotto il regime · Wikimedia Commons, pubblico dominio"},
+14:{src:"commons:Alexander Fleming at his desk in a white lab coat with penicillin mold in petrie dishes around him.jpg",credit:"Alexander Fleming nel suo laboratorio con colture di penicillina · Navy Medicine, nessuna restrizione nota"},
+15:{src:"commons:Signing Papal-Italian Accord, 1929 photo by International.jpg",credit:"Il cardinale Gasparri e Mussolini firmano i Patti Lateranensi (1929) · International Photo, pubblico dominio"},
+16:{src:"commons:Chadwick Solvay1933.jpg",credit:"James Chadwick al Congresso Solvay (1933) · Pubblico dominio"},
+17:{src:"commons:Ragazzi di via Panisperna cropped.jpg",credit:"Enrico Fermi e i Ragazzi di via Panisperna a Roma · Pubblico dominio"},
+18:{src:"commons:AO-Etiopia-1936-A-artiglieria-nel-Tembien.jpg",credit:"Artiglieria italiana nel Tembien, Etiopia (1936) · Foto Luce, pubblico dominio"},
+19:{src:"commons:Patto-acciaio.jpg",credit:"Firma del Patto d’Acciaio a Berlino (22 maggio 1939) · Pubblico dominio"},
+20:{src:"commons:Nuclear Fission Experimental Apparatus 1938 - Deutsches Museum - Munich.jpg",credit:"Apparato sperimentale della scoperta della fissione nucleare (1938) · Deutsches Museum"},
+21:{src:"commons:Italian troops in Durrës.jpg",credit:"Truppe italiane a Durazzo, Albania (aprile 1939) · Pubblico dominio"},
+22:{src:"commons:Danzig Police at Polish Border (1939-09-01).jpg",credit:"Abbattimento della sbarra di confine polacco a Danzica (1° settembre 1939) · Pubblico dominio"},
+23:{src:"commons:Mussolini-dichiarazione-guerra.jpg",credit:"Mussolini annuncia l’entrata in guerra da Palazzo Venezia (10 giugno 1940) · Publifoto, pubblico dominio"},
+24:{src:"commons:Original cavity magnetron, 1940 (9663811280).jpg",credit:"Magnetron a cavità originale sviluppato da Randall e Boot (1940) · Pubblico dominio"},
+25:{src:"commons:Difficulties-for-the-Italian-advance-in-Greece-1941-352041788575.jpg",credit:"Avanzata italiana bloccata sul fronte greco-albanese (1940-1941) · Pubblico dominio"},
+26:{src:"commons:Penicillin Past, Present and Future- the Development and Production of Penicillin, England, 1943 D16958.jpg",credit:"Produzione della penicillina su scala industriale (1943) · Imperial War Museum, pubblico dominio"},
+27:{src:"commons:Bundesarchiv Bild 101I-778-0009-25, Italienische Soldaten an der Ostfront.jpg",credit:"Soldati italiani sul fronte orientale · Bundesarchiv, CC BY-SA 3.0 DE"},
+28:{src:"commons:USSArizona PearlHarbor 2.jpg",credit:"La corazzata USS Arizona in fiamme a Pearl Harbor (7 dicembre 1941) · NARA, pubblico dominio"},
+29:{src:"commons:HD.5A.027 (10542723446).jpg",credit:"Il reattore nucleare Chicago Pile-1 (1942) · U.S. Department of Energy, pubblico dominio"},
+30:{src:"commons:Grote Antenna Wheaton.gif",credit:"Il radiotelescopio originale di Grote Reber a Wheaton · NRAO, pubblico dominio"},
+31:{src:"commons:The Campaign in North Africa 1940-1943 E18485.jpg",credit:"Prigionieri dell’Asse catturati a El Alamein (1942) · Imperial War Museum, pubblico dominio"},
+32:{src:"commons:The Campaign in Sicily 1943 NA4186.jpg",credit:"Sbarco alleato sulle coste siciliane (luglio 1943) · Imperial War Museum, pubblico dominio"},
+33:{src:"commons:Votazione odg Grandi.jpg",credit:"Esito della votazione dell’ordine del giorno Grandi (25 luglio 1943) · PNF, pubblico dominio"},
+34:{src:"commons:General Castellano signs the armistice on behalf of Badoglio.jpg",credit:"Il generale Castellano firma l’armistizio di Cassibile (1943) · Pubblico dominio"},
+35:{src:"commons:Bundesarchiv Bild 101I-567-1503A-08, Gran Sasso, Skorzeny, Mussolini mit Fallschirmjägern.jpg",credit:"Mussolini liberato sul Gran Sasso con Otto Skorzeny (12 settembre 1943) · Bundesarchiv / Toni Schneiders, CC BY-SA 3.0 DE"},
+36:{src:"commons:Italian Army - Troops of the 67th Infantry Regiment \"Legnano\" during the Battle of Montelungo in December 1943.jpg",credit:"Fanti italiani del Primo Raggruppamento Motorizzato a Montelungo (dicembre 1943) · Esercito Italiano, CC BY 2.5"},
+37:{src:"commons:Oswald T. Avery portrait 1937.jpg",credit:"Oswald T. Avery (1937) · Wikimedia Commons, pubblico dominio"},
+38:{src:"commons:Museum Boerhaave Kolff's Artificial Kidney.jpg",credit:"Il rene artificiale a tamburo rotante di Willem Kolff · Museum Boerhaave, CC BY-SA 2.0"},
+39:{src:"commons:1944 NormandyLST.jpg",credit:"Sbarco a Omaha Beach in Normandia (6 giugno 1944) · U.S. Coast Guard, pubblico dominio"},
+40:{src:"commons:Partigiane a Brera.jpg",credit:"Partigiane a Milano nei giorni della Liberazione (aprile 1945) · Tino Petrelli / Publifoto, pubblico dominio"},
+41:{src:"commons:Casa De Maria.jpg",credit:"Il cancello di Villa Belmonte a Giulino di Mezzegra (1945) · Federico Patellani, pubblico dominio"},
+42:{src:"commons:General Admiral Hans-Georg Friedeburg signs surrender terms in Berlin, 1945 (22258784541).jpg",credit:"Firma della capitolazione tedesca a Berlino (maggio 1945) · NARA, pubblico dominio"},
+43:{src:"commons:Trinity Test Mushroom Cloud 10s 2.jpg",credit:"Test nucleare Trinity ad Alamogordo (16 luglio 1945) · NARA, pubblico dominio"},
+44:{src:"commons:Mamoru Shigemitsu signs the Instrument of Surrender, officially ending the Second World War.jpg",credit:"Firma dell’atto di resa giapponese sulla USS Missouri (2 settembre 1945) · U.S. Navy, pubblico dominio"},
+45:{src:"commons:Waksman, selman.jpg",credit:"Selman Waksman e collaboratrici nei test sulla streptomicina · Pubblico dominio"},
+46:{src:"commons:Clarke-geo.png",credit:"Schema dell’orbita geostazionaria da «Extra-Terrestrial Relays» di Arthur C. Clarke (1945) · Pubblico dominio"}
+};
+
+/* ===== sintesi vocale (lettura automatica) ===== */
+const hasTTS='speechSynthesis' in window;
+let voices=[],activeTTS=null;
+function loadVoices(){if(hasTTS)voices=speechSynthesis.getVoices()}
+if(hasTTS){loadVoices();speechSynthesis.onvoiceschanged=loadVoices}
+
+function stopTTS(){
+ if(hasTTS)speechSynthesis.cancel();
+ if(activeTTS){
+  activeTTS.classList.remove('playing');
+  activeTTS.setAttribute('aria-pressed','false');
+  activeTTS.textContent=activeTTS.dataset.label||'🔊 Ascolta';
+  activeTTS=null;
+ }
+}
+function toggleTTS(btn,text){
+ if(!hasTTS)return;
+ if(activeTTS===btn){stopTTS();return}
+ stopTTS();
+ const u=new SpeechSynthesisUtterance(text);
+ u.lang='it-IT';
+ u.rate=0.96;
+ const itVoice=voices.find(v=>/^it\b/i.test(v.lang));
+ if(itVoice)u.voice=itVoice;
+ activeTTS=btn;
+ btn.classList.add('playing');
+ btn.setAttribute('aria-pressed','true');
+ btn.textContent='⏹ Ferma';
+ u.onend=()=>{if(activeTTS===btn)stopTTS()};
+ u.onerror=()=>{if(activeTTS===btn)stopTTS()};
+ speechSynthesis.speak(u);
+}
+addEventListener('pagehide',stopTTS);
+
+/* ===== modalità insegnante: apri la pagina con  ?edit  in fondo all'indirizzo ===== */
+const EDIT=/[?&]edit\b/.test(location.search);
+let saved={};try{saved=JSON.parse(localStorage.getItem('tl_foto')||'{}')}catch(e){}
+const foto=i=>saved[i]||FOTO[i]||null;
+const urlOf=s=>s.startsWith('commons:')?'https://commons.wikimedia.org/wiki/Special:FilePath/'+encodeURIComponent(s.slice(8).trim().replace(/ /g,'_'))+'?width=800':s;
+const yr=d=>d.match(/\d{4}/)[0];
+const search=e=>'https://commons.wikimedia.org/w/index.php?search='+encodeURIComponent(e[1]+' '+yr(e[0])+' fotografia')+'&ns6=1&ns0=0';
+
+const $=s=>document.querySelector(s),tl=$('#tl');let seen=new Set();
+$('#legend').innerHTML=ERAS.map((e,n)=>`<span style="--c:var(--e${n})">${e[1]}</span>`).join('')+'<span class="leg-sci">Scoperta scientifica</span>';
+
+function photoHTML(e,i){const f=foto(i);
+ const cap=f?(f.credit||'Foto d’epoca'):`${yr(e[0])} · ${e[1]}`;
+ const inner=f?`<img src="${urlOf(f.src)}" alt="Fotografia storica: ${e[1]}" loading="lazy" draggable="false" onerror="this.replaceWith(Object.assign(document.createElement('span'),{className:'fb',textContent:'${e[3]}'}))">`:`<span class="fb" role="img" aria-label="${e[1]}">${e[3]}</span>`;
+ const ed=EDIT?` <a href="${search(e)}" target="_blank" rel="noopener">cerca su Commons</a>`:'';
+ return `<figure><div class="ph">${inner}</div><figcaption>${cap}${ed}</figcaption></figure>`}
+
+E.forEach((e,i)=>{const isSci=!!e[4];const d=document.createElement('section');d.className='ev'+(isSci?' sci':'');d.dataset.era=eraOf(i);
+ const er=ERAS.find(x=>x[0]===i);
+ const atom=isSci?'<span class="atom" title="Scoperta scientifica" aria-label="Scoperta scientifica">⚛</span>':'';
+ d.innerHTML=`<div class="era">${er?`${er[1]}<small>${er[2]}</small>`:''}</div>
+ <button class="date" aria-expanded="false"><span class="dlbl">${atom}${e[0]}</span></button>
+ <div class="info">
+   <div class="ph-slot"></div>
+   ${isSci?'<span class="sci-tag">⚛ Scoperta scientifica</span>':''}
+   <h3>${e[1]}</h3>
+   <p>${e[2]}</p>
+   <button type="button" class="tts" data-label="🔊 Ascolta" aria-pressed="false"${hasTTS?'':' disabled title="Lettura vocale non supportata"'}>🔊 Ascolta</button>
+ </div>
+ ${EDIT?'<button class="edit">Imposta foto</button>':''}`;
+ const btn=d.querySelector('.date'),slot=d.querySelector('.ph-slot'),ttsBtn=d.querySelector('.tts');
+ if(EDIT)slot.innerHTML=photoHTML(e,i);
+ ttsBtn.onclick=()=>toggleTTS(ttsBtn,`${e[0]}. ${e[1]}. ${e[2]}`);
+ btn.onclick=()=>{
+  const opening=!d.classList.contains('open');
+  if(opening&&!slot.hasChildNodes())slot.innerHTML=photoHTML(e,i);
+  if(!opening&&activeTTS===ttsBtn)stopTTS();
+  d.classList.toggle('open');btn.setAttribute('aria-expanded',d.classList.contains('open'));
+  if(opening)d.scrollIntoView({behavior:'smooth',inline:'center',block:'nearest'});
+  if(!seen.has(i)){seen.add(i);d.classList.add('seen');upd()}};
+ if(EDIT)d.querySelector('.edit').onclick=()=>{
+  const s=prompt('Foto per «'+e[1]+'»\nScrivi commons:Nome del file.jpg oppure un indirizzo https://… (vuoto = rimuovi)',saved[i]?saved[i].src:(FOTO[i]?FOTO[i].src:''));
+  if(s===null)return;
+  if(!s.trim())delete saved[i];else{const c=prompt('Crediti (autore/archivio, licenza):',saved[i]?saved[i].credit:(FOTO[i]?FOTO[i].credit:''))||'';saved[i]={src:s.trim(),credit:c}}
+  try{localStorage.setItem('tl_foto',JSON.stringify(saved))}catch(x){}
+  d.classList.add('open');btn.setAttribute('aria-expanded','true');
+  slot.innerHTML=photoHTML(e,i)};
+ tl.append(d)});
+
+if(EDIT){const b=document.createElement('button');b.className='btn alt';b.textContent='Copia elenco foto';b.style.margin='0';
+ b.onclick=()=>{const t='const FOTO={\n'+Object.keys(saved).map(k=>`${k}:${JSON.stringify(saved[k])},`).join('\n')+'\n};';
+  navigator.clipboard.writeText(t).then(()=>{b.textContent='Copiato! Incollalo al posto di const FOTO={…}'},()=>prompt('Copia questo testo:',t))};
+ $('#bar').append(b)}
+
+function upd(){$('#cnt').textContent=seen.size+' / '+E.length+' date viste';$('#prog i').style.width=seen.size/E.length*100+'%'}
+upd();
+
+/* ===== scorrimento orizzontale (LIM: tocco nativo + penna/mouse drag) ===== */
+const step=()=>Math.min(360,tl.clientWidth*.8);
+$('#prev').onclick=()=>tl.scrollBy({left:-step(),behavior:'smooth'});
+$('#next').onclick=()=>tl.scrollBy({left:step(),behavior:'smooth'});
+tl.addEventListener('wheel',ev=>{if(Math.abs(ev.deltaY)>Math.abs(ev.deltaX)&&tl.scrollWidth>tl.clientWidth){
+ const atEnd=(ev.deltaY>0&&tl.scrollLeft+tl.clientWidth>=tl.scrollWidth-1)||(ev.deltaY<0&&tl.scrollLeft<=0);
+ if(!atEnd){ev.preventDefault();tl.scrollLeft+=ev.deltaY}}},{passive:false});
+tl.addEventListener('keydown',ev=>{if(ev.target!==tl)return;if(ev.key==='ArrowRight'){ev.preventDefault();$('#next').click()}if(ev.key==='ArrowLeft'){ev.preventDefault();$('#prev').click()}});
+let drag=null,moved=false;
+tl.addEventListener('pointerdown',ev=>{
+ if(ev.pointerType==='touch'||ev.button>0||ev.target.closest('button,a'))return;
+ drag={id:ev.pointerId,x:ev.clientX,l:tl.scrollLeft};moved=false;
+});
+addEventListener('pointermove',ev=>{
+ if(!drag||ev.pointerId!==drag.id)return;
+ const dx=ev.clientX-drag.x;
+ if(Math.abs(dx)>6){moved=true;tl.classList.add('dragging')}
+ if(moved)tl.scrollLeft=drag.l-dx;
+});
+const endDrag=ev=>{
+ if(!drag||ev.pointerId!==drag.id)return;
+ drag=null;tl.classList.remove('dragging');
+ if(moved)setTimeout(()=>{moved=false},0);
+};
+addEventListener('pointerup',endDrag);
+addEventListener('pointercancel',endDrag);
+tl.addEventListener('click',ev=>{if(moved){ev.preventDefault();ev.stopPropagation()}},true);
+
+/* ===== quiz ===== */
+const sh=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a};
+let Q,qi,sc;
+function build(){Q=sh(E).slice(0,10).map((e,n)=>{const t=n%2;const key=t?0:1;
+ const wrong=sh(E.filter(x=>x[key]!==e[key])).slice(0,3).map(x=>x[key]);
+ const tag=e[4]?'⚛ ':'';
+ return{q:t?`Quando avvenne: «${tag}${e[1]}»?`:`Quale evento è descritto? «${e[2]}»`,speech:t?`Quando avvenne ${e[1]}?`:`Quale evento è descritto? ${e[2]}`,o:sh([e[key],...wrong]),a:e[key],note:`${tag}${e[0]} – ${e[1]}`}});qi=0;sc=0}
+function closeQuiz(){stopTTS();$('#quiz').style.display='none'}
+function show(){const b=$('#qbox');stopTTS();
+ if(qi>=Q.length){b.innerHTML=`<h2>Quiz concluso</h2><p>Punteggio: <b>${sc} / ${Q.length}</b></p><button class="btn" id="again">Rifai il quiz</button><button class="btn alt" id="close">Torna alla linea del tempo</button>`;
+  $('#again').onclick=()=>{build();show()};$('#close').onclick=closeQuiz;return}
+ const q=Q[qi];
+ b.innerHTML=`<div class="qhead"><h2>Domanda ${qi+1} di ${Q.length}</h2><button type="button" class="tts" id="qtts" data-label="🔊 Ascolta domanda" aria-pressed="false"${hasTTS?'':' disabled'}>🔊 Ascolta domanda</button></div><p>${q.q}</p><div id="os"></div><p id="fb" aria-live="polite"></p><button class="btn alt" id="x">Chiudi</button>`;
+ $('#qtts').onclick=()=>toggleTTS($('#qtts'),`${q.speech}. Opzioni: ${q.o.join('; ')}.`);
+ q.o.forEach(o=>{const B=document.createElement('button');B.className='opt';B.textContent=o;B.onclick=()=>{
+  document.querySelectorAll('.opt').forEach(x=>{x.disabled=true;if(x.textContent===q.a)x.classList.add('ok')});
+  if(o===q.a)sc++;else B.classList.add('no');
+  $('#fb').textContent=(o===q.a?'Giusto! ':'Sbagliato. ')+q.note;
+  const n=document.createElement('button');n.className='btn';n.textContent=qi+1<Q.length?'Avanti':'Vedi il punteggio';n.onclick=()=>{qi++;show()};$('#fb').after(n);n.focus()};$('#os').append(B)});
+ $('#x').onclick=closeQuiz}
+$('#quizBtn').onclick=()=>{stopTTS();build();show();$('#quiz').style.display='block'};
+$('#quiz').onclick=ev=>{if(ev.target===$('#quiz'))closeQuiz};
+addEventListener('keydown',e=>{if(e.key==='Escape')closeQuiz()});
+</script></body></html>
